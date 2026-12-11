@@ -1,4 +1,5 @@
 <?php global $paginaActual; ?>
+<!-- Plantilla común de las páginas informativas y legales seleccionadas por el router. -->
 <?php if ($paginaActual === 'psicologo'): ?>
     <section class="section-wrap about-section" aria-labelledby="about-title">
         <div class="section-kicker">01 <span>·</span> Sobre mí</div>
@@ -125,6 +126,7 @@
         </ul>
         <p class="small-copy">Se recomienda repetir pruebas de contraste, teclado, zoom al 200 %, lector de pantalla y dispositivos reales tras cada cambio.</p>
     </section>
+<!-- Los textos legales se agrupan aquí para conservar rutas separadas sin duplicar plantillas. -->
 <?php elseif ($paginaActual === 'aviso-legal'): ?>
     <section class="section-wrap legal-section page-section" aria-labelledby="legal-title">
         <h2 id="legal-title">Aviso legal</h2>

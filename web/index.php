@@ -1,10 +1,12 @@
 <?php
 require __DIR__ . '/datos.php';
 
+// Solo se aceptan rutas definidas en los datos del sitio; una ruta desconocida muestra el 404.
 $paginaActual = isset($_GET['pagina']) && is_string($_GET['pagina']) ? $_GET['pagina'] : 'inicio';
 $esTratamiento = isset($tratamientos[$paginaActual]);
 $esArticulo = isset($articulos[$paginaActual]);
 
+// Cada tipo de contenido usa una plantilla compartida y recibe sus datos en el ámbito global.
 if ($esTratamiento) {
     $tratamientoActual = $tratamientos[$paginaActual];
     $datosPagina = [
@@ -35,6 +37,7 @@ if ($esTratamiento) {
     $archivoPagina = 'secciones.php';
 }
 
+// Los metadatos de cada ruta se imprimen escapados en la cabecera SEO.
 $tituloPagina = $datosPagina['title'] . ' · Álvaro Martín';
 $descripcionPagina = $datosPagina['description'];
 
@@ -43,6 +46,7 @@ require __DIR__ . '/templates/menu.php';
 ?>
 
 <main id="contenido">
+    <!-- El título y la descripción cambian según la página; la portada tiene su propio encabezado. -->
     <?php if ($paginaActual !== 'inicio'): ?>
         <section class="page-hero" aria-labelledby="page-title">
             <div class="section-wrap page-hero-inner">

@@ -1,4 +1,7 @@
-<?php global $paginaActual, $esArticulo, $tratamientos; ?>
+<?php
+// El menú comparte el estado de la ruta para marcar la página activa y poblar tratamientos.
+global $paginaActual, $esArticulo, $tratamientos;
+?>
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="<?php echo urlPagina('inicio'); ?>" aria-label="Álvaro Martín, ir al inicio">
@@ -13,6 +16,7 @@
             <ul class="nav-list">
                 <li><a href="<?php echo urlPagina('inicio'); ?>"<?php echo $paginaActual === 'inicio' ? ' aria-current="page"' : ''; ?>>Inicio</a></li>
                 <li><a href="<?php echo urlPagina('psicologo'); ?>"<?php echo $paginaActual === 'psicologo' ? ' aria-current="page"' : ''; ?>>Psicólogo</a></li>
+                <!-- El desplegable ofrece tanto el catálogo como el acceso directo a cada tratamiento. -->
                 <li class="nav-treatments">
                     <details>
                         <summary>Tratamientos <span aria-hidden="true">⌄</span></summary>

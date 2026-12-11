@@ -1,4 +1,7 @@
-<?php global $tituloPagina, $descripcionPagina; ?>
+<?php
+// Estos metadatos los prepara index.php para cada ruta antes de incluir la cabecera.
+global $tituloPagina, $descripcionPagina;
+?>
 <!doctype html>
 <html lang="es">
 <head>

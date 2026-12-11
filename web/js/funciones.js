@@ -7,10 +7,12 @@
     const formStatus = document.getElementById("form-status");
     const year = document.getElementById("current-year");
 
+    // Actualiza el año automáticamente para no tener que editar el pie cada enero.
     if (year) {
         year.textContent = String(new Date().getFullYear());
     }
 
+    // La preferencia se guarda en este navegador; no se activan cookies opcionales en la maqueta.
     if (cookieBanner) {
         let preference = null;
         try {
@@ -50,6 +52,7 @@
         });
     }
 
+    // Mantiene el menú móvil operable por teclado y lo cierra al elegir un destino.
     if (navToggle && navigation) {
         navToggle.addEventListener("click", () => {
             const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
@@ -78,6 +81,7 @@
         });
     }
 
+    // El formulario valida los campos, pero avisa que el envío real aún no está configurado.
     if (form && formStatus) {
         const clearFormStatus = () => {
             formStatus.removeAttribute("data-state");
@@ -98,5 +102,6 @@
         form.querySelector('button[type="submit"]').disabled = false;
     }
 
+    // Permite aplicar estilos de navegación móvil solo cuando JavaScript está disponible.
     document.documentElement.classList.add("js-enabled");
 })();

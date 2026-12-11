@@ -1,4 +1,5 @@
 <?php global $tratamientos, $tratamientoActual, $esTratamiento; ?>
+<!-- La misma plantilla muestra el detalle cuando la ruta identifica un tratamiento y el catálogo en los demás casos. -->
 <?php if ($esTratamiento): ?>
 <section class="section-wrap treatment-detail page-section" aria-labelledby="treatment-detail-title">
     <div class="treatment-detail-grid">
@@ -33,6 +34,7 @@
         </div>
     </div>
     <div class="treatment-grid">
+        <!-- El catálogo se construye con el registro central de datos.php. -->
         <?php foreach ($tratamientos as $slug => $tratamiento): ?>
             <a class="treatment-card treatment-<?php echo htmlspecialchars($tratamiento['color'], ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo urlPagina($slug); ?>">
                 <span class="card-number"><?php echo htmlspecialchars($tratamiento['icon'], ENT_QUOTES, 'UTF-8'); ?></span>

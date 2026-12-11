@@ -1,4 +1,5 @@
 <?php
+// Contenido de tratamientos reutilizado en las tarjetas, el menú y sus páginas de detalle.
 $tratamientos = [
     'ansiedad' => [
         'title' => 'Ansiedad y estrés',
@@ -74,6 +75,7 @@ $tratamientos = [
     ],
 ];
 
+// Artículos del blog, organizados por ruta para alimentar la plantilla compartida.
 $articulos = [
     'articulo-ansiedad' => [
         'category' => 'Ansiedad · 4 min de lectura',
@@ -107,6 +109,7 @@ $articulos = [
     ],
 ];
 
+// Registro de rutas y metadatos. El campo file apunta a una plantilla fija, nunca a la URL recibida.
 $paginas = [
     'inicio' => [
         'title' => 'Psicología para personas adultas, a tu ritmo',
@@ -188,6 +191,7 @@ $paginas = [
     ],
 ];
 
+// Construye enlaces internos usando rutas de la lista anterior.
 function urlPagina($pagina)
 {
     return 'index.php?pagina=' . rawurlencode($pagina);

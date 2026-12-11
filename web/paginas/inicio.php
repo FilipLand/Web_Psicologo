@@ -1,4 +1,5 @@
 <?php global $tratamientos; ?>
+<!-- Portada: presentación, enlaces a los tratamientos destacados y llamada a contactar. -->
 <section class="home-hero" aria-labelledby="home-title">
     <div class="section-wrap home-hero-grid">
         <div class="home-hero-copy">
@@ -37,6 +38,7 @@
         <a class="text-link" href="<?php echo urlPagina('tratamientos'); ?>">Ver todos los tratamientos <span aria-hidden="true">↗</span></a>
     </div>
     <div class="home-service-grid">
+        <!-- Las tarjetas se generan desde datos.php para mantener títulos y enlaces sincronizados. -->
         <?php foreach (array_slice($tratamientos, 0, 3, true) as $slug => $tratamiento): ?>
             <a class="home-service-card treatment-<?php echo htmlspecialchars($tratamiento['color'], ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo urlPagina($slug); ?>">
                 <span class="card-number"><?php echo htmlspecialchars($tratamiento['icon'], ENT_QUOTES, 'UTF-8'); ?></span>

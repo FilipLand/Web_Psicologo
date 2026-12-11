@@ -1,4 +1,5 @@
 <?php global $articuloActual, $esArticulo; ?>
+<!-- Reutiliza una plantilla para el índice del blog y para sus artículos individuales. -->
 <?php if ($esArticulo): ?>
 <article class="section-wrap article-page page-section">
     <div class="article-reading">

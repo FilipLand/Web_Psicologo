@@ -1,4 +1,5 @@
 <footer class="site-footer">
+    <!-- Enlaces legales y preferencias disponibles desde cualquier página del sitio. -->
     <div class="footer-main section-wrap">
         <a class="brand footer-brand" href="<?php echo urlPagina('inicio'); ?>" aria-label="Álvaro Martín, volver al inicio">
             <img src="imagenes/marca-consulta.svg" alt="" width="44" height="44">
@@ -21,6 +22,7 @@
     </div>
 </footer>
 
+<!-- El panel permanece oculto hasta la primera visita o hasta que se soliciten de nuevo las preferencias. -->
 <section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
     <div class="cookie-copy">
         <p class="eyebrow">Tu privacidad importa</p>
