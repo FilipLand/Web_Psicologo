@@ -1,6 +1,7 @@
+<?php global $paginaActual, $esArticulo, $tratamientos; ?>
 <header class="site-header">
     <div class="header-inner">
-        <a class="brand" href="#inicio" aria-label="Álvaro Martín, ir al inicio">
+        <a class="brand" href="<?php echo urlPagina('inicio'); ?>" aria-label="Álvaro Martín, ir al inicio">
             <img src="imagenes/marca-consulta.svg" alt="" width="44" height="44">
             <span>alvaro<span class="brand-dot">.</span><small>PSICOLOGÍA</small></span>
         </a>
@@ -10,27 +11,25 @@
         </button>
         <nav class="primary-nav" id="primary-navigation" aria-label="Navegación principal">
             <ul class="nav-list">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#psicologo">Psicólogo</a></li>
+                <li><a href="<?php echo urlPagina('inicio'); ?>"<?php echo $paginaActual === 'inicio' ? ' aria-current="page"' : ''; ?>>Inicio</a></li>
+                <li><a href="<?php echo urlPagina('psicologo'); ?>"<?php echo $paginaActual === 'psicologo' ? ' aria-current="page"' : ''; ?>>Psicólogo</a></li>
                 <li class="nav-treatments">
                     <details>
                         <summary>Tratamientos <span aria-hidden="true">⌄</span></summary>
                         <ul class="dropdown-list">
-                            <li><a href="#ansiedad">Ansiedad y estrés</a></li>
-                            <li><a href="#estado-animo">Estado de ánimo</a></li>
-                            <li><a href="#autoestima">Autoestima</a></li>
-                            <li><a href="#relaciones">Relaciones</a></li>
-                            <li><a href="#duelo">Duelo y cambios</a></li>
-                            <li><a href="#deporte">Psicología y deporte</a></li>
+                            <li><a href="<?php echo urlPagina('tratamientos'); ?>"<?php echo $paginaActual === 'tratamientos' ? ' aria-current="page"' : ''; ?>>Todos los tratamientos</a></li>
+                            <?php foreach ($tratamientos as $slug => $tratamiento): ?>
+                                <li><a href="<?php echo urlPagina($slug); ?>"<?php echo $paginaActual === $slug ? ' aria-current="page"' : ''; ?>><?php echo htmlspecialchars($tratamiento['title'], ENT_QUOTES, 'UTF-8'); ?></a></li>
+                            <?php endforeach; ?>
                         </ul>
                     </details>
                 </li>
-                <li><a href="#testimonios">Testimonios</a></li>
-                <li><a href="#tv-prensa">TV &amp; prensa</a></li>
-                <li><a href="#formulario">Formulario</a></li>
-                <li><a href="#tarifa">Tarifa</a></li>
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="<?php echo urlPagina('testimonios'); ?>"<?php echo $paginaActual === 'testimonios' ? ' aria-current="page"' : ''; ?>>Testimonios</a></li>
+                <li><a href="<?php echo urlPagina('tv-prensa'); ?>"<?php echo $paginaActual === 'tv-prensa' ? ' aria-current="page"' : ''; ?>>TV &amp; prensa</a></li>
+                <li><a href="<?php echo urlPagina('formulario'); ?>"<?php echo $paginaActual === 'formulario' ? ' aria-current="page"' : ''; ?>>Formulario</a></li>
+                <li><a href="<?php echo urlPagina('tarifa'); ?>"<?php echo $paginaActual === 'tarifa' ? ' aria-current="page"' : ''; ?>>Tarifa</a></li>
+                <li><a href="<?php echo urlPagina('blog'); ?>"<?php echo $paginaActual === 'blog' || $esArticulo ? ' aria-current="page"' : ''; ?>>Blog</a></li>
+                <li><a href="<?php echo urlPagina('contacto'); ?>"<?php echo $paginaActual === 'contacto' ? ' aria-current="page"' : ''; ?>>Contacto</a></li>
             </ul>
         </nav>
     </div>

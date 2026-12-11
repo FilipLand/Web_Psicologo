@@ -9,7 +9,7 @@
             <p class="price-label">Sesión individual · 50 minutos</p>
             <p class="price">60 <span>€</span></p>
             <p>Precio de muestra, pendiente de confirmación por el profesional. Antes de empezar, recibirás información sobre duración, forma de pago y cancelaciones.</p>
-            <a class="button button-dark" href="#formulario">Consultar disponibilidad <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark" href="<?php echo urlPagina('formulario'); ?>">Consultar disponibilidad <span aria-hidden="true">↗</span></a>
         </div>
     </div>
 </section>

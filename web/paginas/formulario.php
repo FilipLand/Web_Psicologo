@@ -22,7 +22,7 @@
             </div>
             <div class="field consent-field">
                 <input id="consentimiento" name="consentimiento" type="checkbox" required>
-                <label for="consentimiento">He leído la <a href="#privacidad">política de privacidad</a> y consiento que se utilicen mis datos para responder a esta solicitud.</label>
+                <label for="consentimiento">He leído la <a href="<?php echo urlPagina('privacidad'); ?>">política de privacidad</a> y consiento que se utilicen mis datos para responder a esta solicitud.</label>
             </div>
             <button class="button button-dark" type="submit" disabled>Solicitar contacto <span aria-hidden="true">↗</span></button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>

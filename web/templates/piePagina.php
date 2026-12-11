@@ -1,16 +1,16 @@
 <footer class="site-footer">
     <div class="footer-main section-wrap">
-        <a class="brand footer-brand" href="#inicio" aria-label="Álvaro Martín, volver al inicio">
+        <a class="brand footer-brand" href="<?php echo urlPagina('inicio'); ?>" aria-label="Álvaro Martín, volver al inicio">
             <img src="imagenes/marca-consulta.svg" alt="" width="44" height="44">
             <span>alvaro<span class="brand-dot">.</span><small>PSICOLOGÍA</small></span>
         </a>
         <p>Un espacio para escucharte, comprender lo que ocurre y avanzar a tu ritmo.</p>
         <nav aria-label="Enlaces legales">
-            <a href="#aviso-legal">Aviso legal</a>
-            <a href="#privacidad">Política de privacidad</a>
-            <a href="#cookies">Política de cookies</a>
-            <a href="#cookies" class="footer-cookie-button" data-cookie-settings>Preferencias de cookies</a>
-            <a href="#accesibilidad">Accesibilidad</a>
+            <a href="<?php echo urlPagina('aviso-legal'); ?>">Aviso legal</a>
+            <a href="<?php echo urlPagina('privacidad'); ?>">Política de privacidad</a>
+            <a href="<?php echo urlPagina('cookies'); ?>">Política de cookies</a>
+            <a href="<?php echo urlPagina('cookies'); ?>" class="footer-cookie-button" data-cookie-settings>Preferencias de cookies</a>
+            <a href="<?php echo urlPagina('accesibilidad'); ?>">Accesibilidad</a>
         </nav>
     </div>
     <div class="footer-bottom">
@@ -26,7 +26,7 @@
         <p class="eyebrow">Tu privacidad importa</p>
         <h2 id="cookie-title">¿Aceptas las cookies?</h2>
         <p id="cookie-description">Esta maqueta no utiliza cookies de análisis ni publicidad. Guardamos tu elección en este dispositivo para recordar si aceptas o rechazas cookies opcionales. Puedes cambiarla cuando quieras.</p>
-        <a href="#cookies">Lee la política de cookies</a>
+        <a href="<?php echo urlPagina('cookies'); ?>">Lee la política de cookies</a>
     </div>
     <div class="cookie-actions">
         <button class="button button-dark" type="button" data-cookie-choice="accept">Aceptar opcionales</button>

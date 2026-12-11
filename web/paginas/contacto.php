@@ -9,7 +9,7 @@
             <p><strong>Correo:</strong> pendiente de configurar</p>
             <p><strong>Ubicación:</strong> por confirmar</p>
             <p><strong>Horario:</strong> se acuerda según disponibilidad</p>
-            <a class="button button-dark" href="#formulario">Ir al formulario <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark" href="<?php echo urlPagina('formulario'); ?>">Ir al formulario <span aria-hidden="true">↗</span></a>
         </div>
     </div>
 </section>
