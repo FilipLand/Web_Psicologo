@@ -1,3 +1,17 @@
+<?php global $articuloActual, $esArticulo; ?>
+<?php if ($esArticulo): ?>
+<article class="section-wrap article-page page-section">
+    <div class="article-reading">
+        <p class="blog-category"><?php echo htmlspecialchars($articuloActual['category'], ENT_QUOTES, 'UTF-8'); ?></p>
+        <p class="article-lead"><?php echo htmlspecialchars($articuloActual['intro'], ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php foreach ($articuloActual['body'] as $paragraph): ?>
+            <p><?php echo htmlspecialchars($paragraph, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php endforeach; ?>
+        <p class="small-copy">Contenido divulgativo. No es una evaluación ni un consejo clínico individualizado.</p>
+        <a class="text-link" href="<?php echo urlPagina('blog'); ?>">← Volver al blog</a>
+    </div>
+</article>
+<?php else: ?>
 <section class="section-wrap blog-section" id="blog" aria-labelledby="blog-title">
     <div class="section-kicker">07 <span>·</span> Ideas para cuidar de ti</div>
     <div class="section-heading">
@@ -24,3 +38,4 @@
         </article>
     </div>
 </section>
+<?php endif; ?>

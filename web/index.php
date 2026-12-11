@@ -12,7 +12,7 @@ if ($esTratamiento) {
         'description' => $tratamientoActual['intro'],
         'eyebrow' => 'Tratamientos',
     ];
-    $archivoPagina = 'Tratamientos/tratamiento.php';
+    $archivoPagina = 'tratamientos.php';
 } elseif ($esArticulo) {
     $articuloActual = $articulos[$paginaActual];
     $datosPagina = [
@@ -20,7 +20,7 @@ if ($esTratamiento) {
         'description' => $articuloActual['intro'],
         'eyebrow' => 'Blog · ' . $articuloActual['category'],
     ];
-    $archivoPagina = 'articulo.php';
+    $archivoPagina = 'blog.php';
 } elseif (isset($paginas[$paginaActual])) {
     $datosPagina = $paginas[$paginaActual];
     $archivoPagina = $datosPagina['file'];
@@ -32,7 +32,7 @@ if ($esTratamiento) {
         'description' => 'La dirección puede haber cambiado o ya no estar disponible.',
         'eyebrow' => 'Página no encontrada',
     ];
-    $archivoPagina = 'noEncontrada.php';
+    $archivoPagina = 'secciones.php';
 }
 
 $tituloPagina = $datosPagina['title'] . ' · Álvaro Martín';

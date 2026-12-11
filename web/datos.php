@@ -3,6 +3,7 @@ $tratamientos = [
     'ansiedad' => [
         'title' => 'Ansiedad y estrés',
         'short' => 'Comprender lo que activa la ansiedad y encontrar recursos que encajen contigo.',
+        'cardDescription' => 'Explorar las señales de ansiedad y las situaciones que la alimentan para construir recursos de regulación y descanso.',
         'intro' => 'Un espacio para entender cómo se manifiestan la ansiedad y el estrés en tu vida y qué puede ayudarte a recuperar margen de calma.',
         'color' => 'cyan',
         'icon' => '01',
@@ -14,6 +15,7 @@ $tratamientos = [
     'estado-animo' => [
         'title' => 'Estado de ánimo',
         'short' => 'Acompañar etapas de tristeza, desmotivación o cambios emocionales.',
+        'cardDescription' => 'Un espacio para entender etapas de tristeza, desmotivación o cambios emocionales y valorar apoyos adecuados.',
         'intro' => 'Cuando cuesta encontrar energía o disfrutar de las cosas, merece la pena detenerse y escuchar qué está pasando.',
         'color' => 'mint',
         'icon' => '02',
@@ -25,6 +27,7 @@ $tratamientos = [
     'autoestima' => [
         'title' => 'Autoestima y autoconocimiento',
         'short' => 'Revisar la relación contigo, tus límites y las exigencias que te impones.',
+        'cardDescription' => 'Revisar la relación contigo, tus límites y las exigencias que pueden estar dificultando tu bienestar.',
         'intro' => 'Conocerte mejor puede ayudarte a tomar decisiones más alineadas con lo que necesitas y valoras.',
         'color' => 'blue',
         'icon' => '03',
@@ -36,6 +39,7 @@ $tratamientos = [
     'relaciones' => [
         'title' => 'Relaciones y límites',
         'short' => 'Entender patrones de vínculo y comunicar necesidades con claridad.',
+        'cardDescription' => 'Comprender patrones de vínculo y practicar formas de comunicar necesidades y establecer límites saludables.',
         'intro' => 'Los vínculos pueden ser una fuente de apoyo y también generar dudas, tensión o desgaste.',
         'color' => 'mint',
         'icon' => '04',
@@ -47,6 +51,7 @@ $tratamientos = [
     'duelo' => [
         'title' => 'Duelo y etapas de cambio',
         'short' => 'Transitar pérdidas, separaciones y cambios vitales sin imponer plazos.',
+        'cardDescription' => 'Acompañamiento respetuoso para transitar pérdidas, separaciones y cambios vitales sin imponer plazos.',
         'intro' => 'Los cambios importantes pueden remover muchas emociones. No hay una única forma ni un calendario correcto para atravesarlos.',
         'color' => 'cyan',
         'icon' => '05',
@@ -58,6 +63,7 @@ $tratamientos = [
     'deporte' => [
         'title' => 'Bienestar y deporte',
         'short' => 'Abordar motivación, presión, confianza y equilibrio personal.',
+        'cardDescription' => 'Apoyo psicológico para deportistas y personas activas: motivación, presión, confianza y equilibrio personal.',
         'intro' => 'El bienestar psicológico forma parte de una relación sostenible con el deporte y la actividad física.',
         'color' => 'blue',
         'icon' => '06',
@@ -112,7 +118,7 @@ $paginas = [
         'title' => 'Un poco sobre mí',
         'description' => 'Conoce la forma de trabajar, los valores y el enfoque de Álvaro Martín.',
         'eyebrow' => 'Psicólogo',
-        'file' => 'psicologo.php',
+        'file' => 'secciones.php',
     ],
     'tratamientos' => [
         'title' => '¿Qué te gustaría trabajar?',
@@ -124,25 +130,25 @@ $paginas = [
         'title' => 'La confianza se construye',
         'description' => 'Información sobre privacidad y testimonios en el acompañamiento psicológico.',
         'eyebrow' => 'Testimonios',
-        'file' => 'testimonios.php',
+        'file' => 'secciones.php',
     ],
     'tv-prensa' => [
         'title' => 'Divulgación con rigor',
         'description' => 'Información sobre colaboraciones, entrevistas y divulgación en medios.',
         'eyebrow' => 'TV & prensa',
-        'file' => 'tv&prensa.php',
+        'file' => 'secciones.php',
     ],
     'formulario' => [
         'title' => 'Empecemos con una conversación',
         'description' => 'Formulario de contacto para solicitar información sobre acompañamiento psicológico.',
         'eyebrow' => 'Primer paso',
-        'file' => 'formulario.php',
+        'file' => 'secciones.php',
     ],
     'tarifa' => [
         'title' => 'Información clara, sin sorpresas',
         'description' => 'Consulta la información orientativa sobre tarifas y condiciones de las sesiones.',
         'eyebrow' => 'Tarifa',
-        'file' => 'tarifa.php',
+        'file' => 'secciones.php',
     ],
     'blog' => [
         'title' => 'Ideas para cuidar de ti',
@@ -154,31 +160,31 @@ $paginas = [
         'title' => 'Aquí puedes empezar',
         'description' => 'Información de contacto y vías para consultar sobre el acompañamiento.',
         'eyebrow' => 'Contacto',
-        'file' => 'contacto.php',
+        'file' => 'secciones.php',
     ],
     'aviso-legal' => [
         'title' => 'Aviso legal',
         'description' => 'Información legal sobre la titularidad y las condiciones de uso del sitio.',
         'eyebrow' => 'Información legal',
-        'file' => 'avisoLegal.php',
+        'file' => 'secciones.php',
     ],
     'privacidad' => [
         'title' => 'Política de privacidad',
         'description' => 'Información sobre privacidad y tratamiento de datos personales.',
         'eyebrow' => 'Tu privacidad',
-        'file' => 'politicaPrivacidad.php',
+        'file' => 'secciones.php',
     ],
     'cookies' => [
         'title' => 'Política de cookies',
         'description' => 'Información sobre cookies y las preferencias de privacidad de este sitio.',
         'eyebrow' => 'Tu privacidad',
-        'file' => 'politicaCookies.php',
+        'file' => 'secciones.php',
     ],
     'accesibilidad' => [
         'title' => 'Accesibilidad para todas las personas',
         'description' => 'Medidas de accesibilidad y diseño inclusivo adoptadas en este sitio web.',
         'eyebrow' => 'Accesibilidad',
-        'file' => 'accesibilidad.php',
+        'file' => 'secciones.php',
     ],
 ];
 
