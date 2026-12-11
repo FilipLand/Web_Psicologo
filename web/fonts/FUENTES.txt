@@ -1,0 +1,6 @@
+Fuentes autoalojadas para no depender de servidores externos:
+
+- Glacial Indifference, pesos 400 y 700. Paquete typeface-glacial-indifference 1.1.14. Licencia de la fuente: SIL Open Font License 1.1 (LICENSE-Glacial-Indifference.txt).
+- League Spartan, pesos 400 y 700. Paquete @fontsource/league-spartan 5.3.1. Licencia SIL Open Font License 1.1 (LICENSE-League-Spartan.txt).
+
+Los archivos WOFF2 se sirven desde este mismo sitio. Conserva los avisos de licencia si redistribuyes las fuentes.
