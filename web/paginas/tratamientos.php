@@ -1,6 +1,7 @@
 <?php global $tratamientos, $tratamientoActual, $esTratamiento; ?>
 <!-- La misma plantilla muestra el detalle cuando la ruta identifica un tratamiento y el catálogo en los demás casos. -->
 <?php if ($esTratamiento): ?>
+<!-- Detalle dinámico: los textos y el color proceden del tratamiento seleccionado en datos.php. -->
 <section class="section-wrap treatment-detail page-section" aria-labelledby="treatment-detail-title">
     <div class="treatment-detail-grid">
         <div class="treatment-detail-copy">
@@ -25,6 +26,7 @@
     </div>
 </section>
 <?php else: ?>
+<!-- Catálogo: recorre todos los tratamientos y crea una tarjeta enlazada por cada uno. -->
 <section class="section-wrap treatments-section page-section" aria-labelledby="treatments-title">
     <div class="section-kicker">Áreas de acompañamiento</div>
     <div class="section-heading">

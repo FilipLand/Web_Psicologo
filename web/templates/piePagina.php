@@ -22,6 +22,7 @@
     </div>
 </footer>
 
+<!-- Dialogo modal reutilizable para aceptar, rechazar o cambiar las preferencias de cookies. -->
 <!-- El panel permanece oculto hasta la primera visita o hasta que se soliciten de nuevo las preferencias. -->
 <section class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
     <div class="cookie-copy">

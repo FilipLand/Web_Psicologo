@@ -1,6 +1,7 @@
 <?php global $paginaActual; ?>
 <!-- Plantilla común de las páginas informativas y legales seleccionadas por el router. -->
 <?php if ($paginaActual === 'psicologo'): ?>
+    <!-- Presentación profesional y descripción del enfoque terapéutico. -->
     <section class="section-wrap about-section" aria-labelledby="about-title">
         <div class="section-kicker">01 <span>·</span> Sobre mí</div>
         <div class="about-grid">
@@ -19,6 +20,7 @@
         </div>
     </section>
 <?php elseif ($paginaActual === 'testimonios'): ?>
+    <!-- La sección informa de la política de privacidad sin publicar testimonios ficticios. -->
     <section class="section-wrap testimonials-section" aria-labelledby="testimonials-title">
         <div class="section-kicker">03 <span>·</span> Confianza</div>
         <div class="testimonial-layout">
@@ -34,6 +36,7 @@
         </div>
     </section>
 <?php elseif ($paginaActual === 'tv-prensa'): ?>
+    <!-- Apartado reservado para colaboraciones públicas que puedan comprobarse. -->
     <section class="press-section" aria-labelledby="press-title">
         <div class="section-wrap press-inner">
             <div class="section-kicker">04 <span>·</span> Divulgación</div>
@@ -47,6 +50,7 @@
         </div>
     </section>
 <?php elseif ($paginaActual === 'formulario'): ?>
+    <!-- Formulario de demostración: los datos no se envían ni se guardan en esta etapa. -->
     <section class="section-wrap contact-form-section" aria-labelledby="form-title">
         <div class="section-kicker">05 <span>·</span> Primer paso</div>
         <div class="form-layout">
@@ -87,6 +91,7 @@
         </div>
     </section>
 <?php elseif ($paginaActual === 'tarifa'): ?>
+    <!-- Información orientativa de precio y condiciones de la primera sesión. -->
     <section class="pricing-section" aria-labelledby="pricing-title">
         <div class="section-wrap pricing-inner">
             <div>
@@ -103,6 +108,7 @@
         </div>
     </section>
 <?php elseif ($paginaActual === 'contacto'): ?>
+    <!-- Datos de contacto provisionales hasta que se verifiquen los datos reales. -->
     <section class="contact-section" aria-labelledby="contact-title">
         <div class="section-wrap contact-inner">
             <div>
@@ -119,6 +125,7 @@
         </div>
     </section>
 <?php elseif ($paginaActual === 'accesibilidad'): ?>
+    <!-- Declaración informativa de las medidas de accesibilidad incluidas en la maqueta. -->
     <section class="section-wrap accessibility-section page-section" aria-labelledby="accessibility-title">
         <div class="section-kicker">Diseño inclusivo</div>
         <h2 id="accessibility-title">Una web para <span>todas las personas</span>.</h2>
@@ -135,6 +142,7 @@
     </section>
 <!-- Los textos legales se agrupan aquí para conservar rutas separadas sin duplicar plantillas. -->
 <?php elseif ($paginaActual === 'aviso-legal'): ?>
+    <!-- Aviso legal que debe completarse con los datos reales antes de publicar. -->
     <section class="section-wrap legal-section page-section" aria-labelledby="legal-title">
         <h2 id="legal-title">Aviso legal</h2>
         <p class="legal-updated">Información legal de la plantilla · revisar y completar antes de publicar</p>
@@ -152,6 +160,7 @@
         <p>En caso de que se presten servicios profesionales a distancia, deberán publicarse además las condiciones aplicables, precios completos, procedimiento de contratación, cancelación y desistimiento cuando corresponda, de conformidad con la normativa vigente.</p>
     </section>
 <?php elseif ($paginaActual === 'privacidad'): ?>
+    <!-- Plantilla RGPD/LOPDGDD para adaptar al responsable y al tratamiento real. -->
     <section class="section-wrap legal-section page-section" aria-labelledby="privacy-title">
         <h2 id="privacy-title">Política de privacidad</h2>
         <p class="legal-updated">Plantilla informativa: completar con el tratamiento real antes de recoger datos</p>
@@ -168,6 +177,7 @@
         <p>Facilitar los datos de contacto será voluntario, aunque algunos campos podrían ser necesarios para responder. No se tomarán decisiones automatizadas. La casilla de privacidad no sustituye el consentimiento explícito que pueda requerirse para tratar datos de salud.</p>
     </section>
 <?php elseif ($paginaActual === 'cookies'): ?>
+    <!-- Explica el uso actual de almacenamiento local y las cookies futuras. -->
     <section class="section-wrap legal-section page-section" aria-labelledby="cookies-title">
         <h2 id="cookies-title">Política de cookies</h2>
         <p class="legal-updated">Actualizada: diciembre de 2026 · verificar al incorporar herramientas externas</p>
@@ -178,6 +188,7 @@
         <p>Usa el enlace «Preferencias de cookies» del pie para volver a abrir el panel y actualizar tu elección. También puedes borrar los datos del sitio desde los ajustes del navegador. La elección de cookies es independiente del consentimiento de privacidad del formulario.</p>
     </section>
 <?php else: ?>
+    <!-- Ruta alternativa de 404 seleccionada por el router principal. -->
     <section class="section-wrap not-found-section page-section">
         <p class="section-kicker">404 · Página no encontrada</p>
         <h2>Esta página se ha <span>perdido un poco</span>.</h2>

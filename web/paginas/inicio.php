@@ -20,6 +20,7 @@
     </div>
 </section>
 
+<!-- Mensaje breve que introduce el enfoque humano de la consulta. -->
 <section class="home-promise" aria-label="Nuestro enfoque">
     <div class="section-wrap promise-inner">
         <span class="promise-symbol" aria-hidden="true">✳</span>
@@ -28,6 +29,7 @@
     </div>
 </section>
 
+<!-- Servicios destacados: se toman los tres primeros tratamientos del registro central. -->
 <section class="home-services section-wrap" aria-labelledby="services-title">
     <div class="section-kicker">01 <span>·</span> Acompañamiento</div>
     <div class="section-heading">
@@ -50,6 +52,7 @@
     </div>
 </section>
 
+<!-- Explicación visual y textual de la manera de trabajar en terapia. -->
 <section class="home-approach">
     <div class="section-wrap approach-grid">
         <div class="approach-graphic" aria-hidden="true">
@@ -67,6 +70,7 @@
     </div>
 </section>
 
+<!-- Cierre de la portada con acceso directo al formulario de contacto. -->
 <section class="home-cta section-wrap">
     <div>
         <p class="eyebrow">Un primer paso, sin compromiso</p>

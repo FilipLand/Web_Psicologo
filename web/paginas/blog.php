@@ -1,6 +1,7 @@
 <?php global $articuloActual, $esArticulo; ?>
 <!-- Reutiliza una plantilla para el índice del blog y para sus artículos individuales. -->
 <?php if ($esArticulo): ?>
+<!-- Vista de detalle: lee título, categoría e introducción desde el artículo seleccionado. -->
 <article class="section-wrap article-page page-section">
     <div class="article-reading">
         <p class="blog-category"><?php echo htmlspecialchars($articuloActual['category'], ENT_QUOTES, 'UTF-8'); ?></p>
@@ -13,6 +14,7 @@
     </div>
 </article>
 <?php else: ?>
+<!-- Vista del índice: contiene enlaces fijos a las tres rutas de artículos disponibles. -->
 <section class="section-wrap blog-section" id="blog" aria-labelledby="blog-title">
     <div class="section-kicker">07 <span>·</span> Ideas para cuidar de ti</div>
     <div class="section-heading">

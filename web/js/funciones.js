@@ -1,4 +1,6 @@
+// Este IIFE agrupa todo el JavaScript para no crear variables globales innecesarias.
 (() => {
+    // Las claves y elementos siguientes enlazan el código con partes concretas del HTML.
     const preferenceKey = "consulta-cookie-preference-v1";
     const cookieBanner = document.getElementById("cookie-banner");
     let cookieSettingsTrigger = null;
@@ -15,6 +17,7 @@
 
     // La preferencia se guarda en este navegador; no se activan cookies opcionales en la maqueta.
     if (cookieBanner) {
+        // Inerte impide que el resto de la pagina reciba foco o interactue mientras el dialogo esta abierto.
         const setCookieBackgroundInert = (isInert) => {
             Array.from(document.body.children).forEach((element) => {
                 if (element === cookieBanner) return;
@@ -39,6 +42,7 @@
         };
 
         let preference = null;
+        // El navegador puede bloquear el almacenamiento; por eso la lectura se protege con try/catch.
         try {
             preference = window.localStorage.getItem(preferenceKey);
         } catch (error) {
@@ -75,6 +79,7 @@
 
         cookieBanner.querySelector("[data-cookie-dismiss]").addEventListener("click", closeCookieBanner);
 
+        // Cualquier enlace de preferencias vuelve a mostrar el mismo aviso sin perder la eleccion guardada.
         document.querySelectorAll("[data-cookie-settings]").forEach((button) => {
             button.addEventListener("click", (event) => {
                 event.preventDefault();
@@ -93,6 +98,7 @@
             }
 
             if (event.key !== "Tab") return;
+            // Mantiene el foco dentro del dialogo con Tab y Shift+Tab.
             const focusable = cookieBanner.querySelectorAll("a[href], button:not([disabled])");
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
@@ -137,6 +143,7 @@
 
     // El formulario valida los campos, pero avisa que el envío real aún no está configurado.
     if (form && formStatus) {
+        // Limpia errores previos antes de comprobar o editar el contenido del formulario.
         const clearFormStatus = () => {
             formStatus.removeAttribute("data-state");
             formStatus.textContent = "";
@@ -186,6 +193,7 @@
             event.preventDefault();
             clearFormStatus();
 
+            // reportValidity muestra los errores nativos y comprueba las reglas definidas en el HTML.
             if (!form.reportValidity()) return;
 
             formStatus.dataset.state = "notice";
