@@ -4,7 +4,7 @@
     <div class="section-wrap home-hero-grid">
         <div class="home-hero-copy">
             <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Psicología cercana, a tu ritmo</p>
-            <h1 id="home-title">A veces, <span>hablarlo</span> lo cambia todo.</h1>
+            <h1 id="home-title" tabindex="-1">A veces, <span>hablarlo</span> lo cambia todo.</h1>
             <p class="hero-intro">Un espacio de confianza para entender qué te pasa, cuidar de ti y explorar qué te gustaría que fuera diferente.</p>
             <div class="hero-actions">
                 <a class="button button-dark" href="<?php echo urlPagina('formulario'); ?>">Hablemos <span aria-hidden="true">↗</span></a>

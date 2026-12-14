@@ -56,22 +56,29 @@
                 <p>No incluyas información clínica ni detalles íntimos en este formulario. En esta maqueta, tus datos no se envían ni se almacenan.</p>
                 <p class="small-copy">La elección de cookies es independiente de tu solicitud de contacto. Rechazarlas no limita el formulario.</p>
             </div>
-            <form class="contact-form" id="contact-form" action="#" method="post">
+            <form class="contact-form" id="contact-form" action="#" method="post" aria-describedby="form-instructions">
+                <p class="form-instructions" id="form-instructions">Los campos marcados como «obligatorio» deben completarse.</p>
                 <div class="field">
-                    <label for="nombre">Nombre</label>
-                    <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80">
+                    <label for="nombre">Nombre <span class="required">(obligatorio)</span></label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="nombre-hint nombre-error">
+                    <p class="field-hint" id="nombre-hint">Escribe al menos 2 caracteres.</p>
+                    <p class="field-error" id="nombre-error" hidden></p>
                 </div>
                 <div class="field">
-                    <label for="correo">Correo electrónico</label>
-                    <input id="correo" name="correo" type="email" autocomplete="email" required maxlength="120">
+                    <label for="correo">Correo electrónico <span class="required">(obligatorio)</span></label>
+                    <input id="correo" name="correo" type="email" autocomplete="email" required maxlength="120" aria-describedby="correo-hint correo-error">
+                    <p class="field-hint" id="correo-hint">Introduce una dirección de correo válida.</p>
+                    <p class="field-error" id="correo-error" hidden></p>
                 </div>
                 <div class="field">
                     <label for="telefono">Teléfono <span class="optional">(opcional)</span></label>
                     <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="24">
                 </div>
                 <div class="field consent-field">
-                    <input id="consentimiento" name="consentimiento" type="checkbox" required>
-                    <label for="consentimiento">He leído la <a href="<?php echo urlPagina('privacidad'); ?>">política de privacidad</a> y consiento que se utilicen mis datos para responder a esta solicitud.</label>
+                    <input id="consentimiento" name="consentimiento" type="checkbox" required aria-describedby="consentimiento-hint consentimiento-error">
+                    <label for="consentimiento">He leído la <a href="<?php echo urlPagina('privacidad'); ?>">política de privacidad</a> y consiento que se utilicen mis datos para responder a esta solicitud. <span class="required">(obligatorio)</span></label>
+                    <p class="field-hint" id="consentimiento-hint">Marca esta casilla para continuar.</p>
+                    <p class="field-error" id="consentimiento-error" hidden></p>
                 </div>
                 <button class="button button-dark" type="submit" disabled>Solicitar contacto <span aria-hidden="true">↗</span></button>
                 <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -117,9 +124,9 @@
         <h2 id="accessibility-title">Una web para <span>todas las personas</span>.</h2>
         <p>La maqueta se ha diseñado tomando como referencia WCAG 2.2 niveles A y AA. La conformidad debe verificarse de nuevo con el contenido, dispositivos y tecnologías de asistencia reales antes de publicar; no se declara una certificación automática.</p>
         <ul class="accessibility-list">
-            <li>Navegación por teclado, enlace para saltar al contenido y foco visible.</li>
+            <li>Enlace para saltar al contenido, foco visible y menú y diálogo de cookies operables con teclado.</li>
             <li>Estructura semántica, encabezados jerárquicos y regiones con nombre.</li>
-            <li>Etiquetas e instrucciones asociadas a los campos del formulario.</li>
+            <li>Campos obligatorios identificados, con etiquetas, instrucciones y errores asociados.</li>
             <li>Diseño adaptable, ampliación de texto y reflujo en pantallas estrechas.</li>
             <li>Alternativas textuales según finalidad; ilustraciones decorativas con alternativa vacía.</li>
             <li>Respeto de la preferencia del sistema para reducir movimiento.</li>

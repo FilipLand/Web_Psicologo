@@ -51,7 +51,7 @@ require __DIR__ . '/templates/menu.php';
         <section class="page-hero" aria-labelledby="page-title">
             <div class="section-wrap page-hero-inner">
                 <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><?php echo htmlspecialchars($datosPagina['eyebrow'], ENT_QUOTES, 'UTF-8'); ?></p>
-                <h1 id="page-title"><?php echo htmlspecialchars($datosPagina['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
+                <h1 id="page-title" tabindex="-1"><?php echo htmlspecialchars($datosPagina['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
                 <p class="page-hero-intro"><?php echo htmlspecialchars($datosPagina['description'], ENT_QUOTES, 'UTF-8'); ?></p>
             </div>
         </section>

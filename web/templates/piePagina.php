@@ -23,7 +23,7 @@
 </footer>
 
 <!-- El panel permanece oculto hasta la primera visita o hasta que se soliciten de nuevo las preferencias. -->
-<section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
+<section class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
     <div class="cookie-copy">
         <p class="eyebrow">Tu privacidad importa</p>
         <h2 id="cookie-title">¿Aceptas las cookies?</h2>
@@ -33,6 +33,7 @@
     <div class="cookie-actions">
         <button class="button button-dark" type="button" data-cookie-choice="accept">Aceptar opcionales</button>
         <button class="button button-outline" type="button" data-cookie-choice="reject">Rechazar opcionales</button>
+        <button class="cookie-dismiss" type="button" data-cookie-dismiss>Cerrar aviso por ahora</button>
     </div>
 </section>
 

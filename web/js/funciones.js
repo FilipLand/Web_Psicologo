@@ -1,6 +1,7 @@
 (() => {
     const preferenceKey = "consulta-cookie-preference-v1";
     const cookieBanner = document.getElementById("cookie-banner");
+    let cookieSettingsTrigger = null;
     const navToggle = document.querySelector(".nav-toggle");
     const navigation = document.getElementById("primary-navigation");
     const form = document.getElementById("contact-form");
@@ -14,6 +15,29 @@
 
     // La preferencia se guarda en este navegador; no se activan cookies opcionales en la maqueta.
     if (cookieBanner) {
+        const setCookieBackgroundInert = (isInert) => {
+            Array.from(document.body.children).forEach((element) => {
+                if (element === cookieBanner) return;
+                if (isInert) {
+                    element.setAttribute("inert", "");
+                } else {
+                    element.removeAttribute("inert");
+                }
+            });
+        };
+
+        const closeCookieBanner = () => {
+            cookieBanner.hidden = true;
+            setCookieBackgroundInert(false);
+            if (cookieSettingsTrigger && cookieSettingsTrigger.isConnected) {
+                cookieSettingsTrigger.focus();
+            } else {
+                const pageHeading = document.querySelector("#contenido h1");
+                if (pageHeading) pageHeading.focus();
+            }
+            cookieSettingsTrigger = null;
+        };
+
         let preference = null;
         try {
             preference = window.localStorage.getItem(preferenceKey);
@@ -23,6 +47,8 @@
 
         if (preference !== "accepted" && preference !== "rejected") {
             cookieBanner.hidden = false;
+            setCookieBackgroundInert(true);
+            cookieBanner.querySelector("[data-cookie-choice='reject']").focus();
         }
 
         cookieBanner.querySelectorAll("[data-cookie-choice]").forEach((button) => {
@@ -31,24 +57,52 @@
                 if (choice !== "accept" && choice !== "reject") return;
                 try {
                     window.localStorage.setItem(preferenceKey, choice === "accept" ? "accepted" : "rejected");
-                    cookieBanner.hidden = true;
+                    closeCookieBanner();
                 } catch (error) {
                     console.error("No se pudo guardar la preferencia de cookies. El panel permanecerá disponible.", error);
-                    cookieBanner.querySelector(".cookie-copy").setAttribute("aria-live", "polite");
-                    cookieBanner.querySelector(".cookie-copy").insertAdjacentHTML(
-                        "beforeend",
-                        '<p class="form-status" role="status">No se pudo guardar tu elección en este navegador. Puedes cerrar esta ventana y volver a elegir más tarde.</p>'
-                    );
+                    let storageError = document.getElementById("cookie-storage-error");
+                    if (!storageError) {
+                        storageError = document.createElement("p");
+                        storageError.id = "cookie-storage-error";
+                        storageError.className = "form-status";
+                        storageError.setAttribute("role", "alert");
+                        cookieBanner.querySelector(".cookie-copy").appendChild(storageError);
+                    }
+                    storageError.textContent = "No se pudo guardar tu elección en este navegador. Cierra el aviso y vuelve a elegir más tarde.";
                 }
             });
         });
 
+        cookieBanner.querySelector("[data-cookie-dismiss]").addEventListener("click", closeCookieBanner);
+
         document.querySelectorAll("[data-cookie-settings]").forEach((button) => {
             button.addEventListener("click", (event) => {
                 event.preventDefault();
+                cookieSettingsTrigger = event.currentTarget;
                 cookieBanner.hidden = false;
+                setCookieBackgroundInert(true);
                 cookieBanner.querySelector("[data-cookie-choice='reject']").focus();
             });
+        });
+
+        cookieBanner.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeCookieBanner();
+                return;
+            }
+
+            if (event.key !== "Tab") return;
+            const focusable = cookieBanner.querySelectorAll("a[href], button:not([disabled])");
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         });
     }
 
@@ -88,15 +142,53 @@
             formStatus.textContent = "";
         };
 
-        form.addEventListener("input", clearFormStatus);
-        form.addEventListener("change", clearFormStatus);
+        const updateFieldError = (field) => {
+            const error = document.getElementById(`${field.id}-error`);
+            if (!error) return;
+
+            if (field.validity.valid) {
+                field.removeAttribute("aria-invalid");
+                error.hidden = true;
+                error.textContent = "";
+                return;
+            }
+
+            field.setAttribute("aria-invalid", "true");
+            if (field.validity.valueMissing) {
+                error.textContent = field.type === "checkbox"
+                    ? "Marca esta casilla para continuar."
+                    : "Completa este campo obligatorio.";
+            } else if (field.validity.tooShort) {
+                error.textContent = `Introduce al menos ${field.minLength} caracteres.`;
+            } else if (field.validity.typeMismatch && field.type === "email") {
+                error.textContent = "Introduce una dirección de correo válida, por ejemplo nombre@dominio.com.";
+            } else {
+                error.textContent = "Revisa el valor introducido.";
+            }
+            error.hidden = false;
+        };
+
+        form.addEventListener("invalid", (event) => {
+            clearFormStatus();
+            updateFieldError(event.target);
+        }, true);
+
+        const handleFormChange = (event) => {
+            clearFormStatus();
+            if (event.target.matches("[aria-invalid='true']")) {
+                updateFieldError(event.target);
+            }
+        };
+
+        form.addEventListener("input", handleFormChange);
+        form.addEventListener("change", handleFormChange);
         form.addEventListener("submit", (event) => {
             event.preventDefault();
             clearFormStatus();
 
             if (!form.reportValidity()) return;
 
-            formStatus.dataset.state = "error";
+            formStatus.dataset.state = "notice";
             formStatus.textContent = "La web es una maqueta: no se ha enviado ni guardado ningún dato. Configura primero un canal seguro y la información legal del responsable.";
         });
         form.querySelector('button[type="submit"]').disabled = false;
